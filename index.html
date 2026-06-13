@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetic Attack Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-left">
+            <div class="header-logo">&#x1f6e1;&#xfe0f;</div>
+            <div class="header-title">
+                <h1>Synthetic Attack Simulator</h1>
+                <p>SOC Security Testing Platform</p>
+            </div>
+        </div>
+        <div class="header-status">
+            <span>System Status</span>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Operational
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== LAYOUT ===== -->
+    <div class="layout">
+
+        <!-- Main Wrapper -->
+        <div class="main-wrapper">
+
+            <!-- Main Content -->
+            <main class="main-content">
+
+                <!-- Generate Synthetic Attack -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="icon">&#x26a1;</span>
+                        <h2>Generate Synthetic Attack</h2>
+                    </div>
+                    <p class="section-subtitle">Simulate real-world identity attacks and generate logs for testing detections.</p>
+
+                    <div class="attack-cards" id="attackCards">
+                        <div class="attack-card" data-attack="Brute Force Attack" data-attempts="6" data-user="user1@contoso.com" data-ip="203.0.113.45" data-interval="10">
+                            <span class="card-icon">&#x1f464;</span>
+                            <h3>Brute Force Attack</h3>
+                            <p>Simulate multiple failed login attempts from the same IP for one user.</p>
+                            <button class="generate-card-btn">&#x26a1; Generate Attack</button>
+                        </div>
+                        <div class="attack-card" data-attack="Password Spray" data-attempts="5" data-user="multiple@contoso.com" data-ip="198.51.100.22" data-interval="15">
+                            <span class="card-icon">&#x1f465;</span>
+                            <h3>Password Spray</h3>
+                            <p>Simulate failed login attempts for many users from the same IP address.</p>
+                            <button class="generate-card-btn">&#x26a1; Generate Attack</button>
+                        </div>
+                        <div class="attack-card" data-attack="Impossible Travel" data-attempts="2" data-user="traveler@contoso.com" data-ip="192.0.2.100" data-interval="5">
+                            <span class="card-icon">&#x1f310;</span>
+                            <h3>Impossible Travel</h3>
+                            <p>Simulate successful logins from geographically impossible locations.</p>
+                            <button class="generate-card-btn">&#x26a1; Generate Attack</button>
+                        </div>
+                        <div class="attack-card" data-attack="Failure Spike" data-attempts="20" data-user="various@contoso.com" data-ip="203.0.113.0/24" data-interval="3">
+                            <span class="card-icon">&#x1f4c8;</span>
+                            <h3>Failure Spike</h3>
+                            <p>Simulate a sudden spike in failed login attempts across multiple users and IPs.</p>
+                            <button class="generate-card-btn">&#x26a1; Generate Attack</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom: How It Works + Important Notes -->
+                <div class="bottom-section">
+                    <div class="section-card section-card--no-margin">
+                        <div class="section-header">
+                            <span class="icon">&#x1f527;</span>
+                            <h2>How It Works</h2>
+                        </div>
+                        <div class="how-it-works-container">
+                            <div class="how-it-works">
+                                <div class="how-step">
+                                    <span class="step-icon">&#x1f3af;</span>
+                                    <h4>1. Select Attack</h4>
+                                    <p>Choose an attack scenario and configure parameters</p>
+                                </div>
+                                <div class="how-arrow">&rarr;</div>
+                                <div class="how-step">
+                                    <span class="step-icon">&#x1f4dd;</span>
+                                    <h4>2. Generate Logs</h4>
+                                    <p>Synthetic logs are generated and sent to Azure</p>
+                                </div>
+                                <div class="how-arrow">&rarr;</div>
+                                <div class="how-step">
+                                    <span class="step-icon">&#x1f50d;</span>
+                                    <h4>3. Sentinel Detects</h4>
+                                    <p>Microsoft Sentinel detects the suspicious activity</p>
+                                </div>
+                                <div class="how-arrow">&rarr;</div>
+                                <div class="how-step">
+                                    <span class="step-icon">&#x1f514;</span>
+                                    <h4>4. Alert Triggered</h4>
+                                    <p>Incident created and Teams alert is sent automatically</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="important-notes">
+                        <div class="section-header">
+                            <span class="icon">&#x26a0;&#xfe0f;</span>
+                            <h2>Important Notes</h2>
+                        </div>
+                        <ul class="notes-list">
+                            <li>All logs are synthetic and for testing purposes only</li>
+                            <li>Do not use in production environments</li>
+                            <li>Ensure Microsoft Sentinel rules are enabled</li>
+                            <li>Check Logs in Log Analytics workspace</li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+                <!-- Recent Attacks -->
+                <div class="right-panel" id="recentAttacksPanel">
+                    <div class="section-header">
+                        <span class="icon">&#x1f550;</span>
+                        <h2>Recent Attacks</h2>
+                    </div>
+
+                    <div class="recent-attack-item">
+                        <div class="recent-attack-top">
+                            <span class="recent-attack-name">Brute Force Attack</span>
+                            <span class="recent-attack-badge badge-red">6 attempts</span>
+                        </div>
+                        <div class="recent-attack-bottom">
+                            <span class="recent-attack-time">Just now</span>
+                            <span class="recent-attack-status">Success</span>
+                        </div>
+                    </div>
+
+                    <div class="recent-attack-item">
+                        <div class="recent-attack-top">
+                            <span class="recent-attack-name">Password Spray</span>
+                            <span class="recent-attack-badge badge-orange">5 users</span>
+                        </div>
+                        <div class="recent-attack-bottom">
+                            <span class="recent-attack-time">2 minutes ago</span>
+                            <span class="recent-attack-status">Success</span>
+                        </div>
+                    </div>
+
+                    <div class="recent-attack-item">
+                        <div class="recent-attack-top">
+                            <span class="recent-attack-name">Impossible Travel</span>
+                            <span class="recent-attack-badge badge-blue">2 locations</span>
+                        </div>
+                        <div class="recent-attack-bottom">
+                            <span class="recent-attack-time">5 minutes ago</span>
+                            <span class="recent-attack-status">Success</span>
+                        </div>
+                    </div>
+
+                    <div class="recent-attack-item">
+                        <div class="recent-attack-top">
+                            <span class="recent-attack-name">Failure Spike</span>
+                            <span class="recent-attack-badge badge-purple">20 attempts</span>
+                        </div>
+                        <div class="recent-attack-bottom">
+                            <span class="recent-attack-time">8 minutes ago</span>
+                            <span class="recent-attack-status">Success</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Log Statistics -->
+                <div class="right-panel">
+                    <div class="section-header">
+                        <span class="icon">&#x1f4ca;</span>
+                        <h2>Log Statistics</h2>
+                    </div>
+
+                    <div class="stat-item">
+                        <span class="stat-label"><span class="stat-dot blue"></span> Logs Generated (Today)</span>
+                        <span class="stat-value red" id="logsGenerated">37</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label"><span class="stat-dot green"></span> Successful Ingestions</span>
+                        <span class="stat-value blue" id="successIngestions">37</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label"><span class="stat-dot red"></span> Failed Ingestions</span>
+                        <span class="stat-value red" id="failedIngestions">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label"><span class="stat-dot orange"></span> Last Ingestion</span>
+                        <span class="stat-value cyan" id="lastIngestion">Just now</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span>&copy; 2026 | Synthetic Attack Simulator</span>
+        <!-- <div class="footer-right">
+            Built with <span class="footer-heart">&#x2764;&#xfe0f;</span> for Secure Futures
+        </div> -->
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
